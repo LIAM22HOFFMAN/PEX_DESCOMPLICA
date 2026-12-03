@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280, viewport-fit=cover">
+<title>Raízes &amp; Ervas · Sistema de Gestão</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ================= AUTH ================= -->
+<section id="auth" class="hidden">
+  <div class="auth-art">
+    <div class="brand"><span class="mark">🌿</span> Raízes &amp; Ervas</div>
+    <div>
+      <h2>Caixa, estoque e vendas num só lugar.</h2>
+      <p style="margin-top:14px">Sistema interno para a equipe da loja. Registre vendas, controle o estoque de raízes e ervas e feche o caixa sem planilhas.</p>
+    </div>
+    <svg class="leaves" viewBox="0 0 520 420" fill="none" aria-hidden="true">
+      <g stroke="#2f6b47" stroke-width="2" fill="#1f4d33">
+        <path d="M260 420C250 320 270 230 330 150" fill="none" stroke-width="4"/>
+        <path d="M262 360C210 350 170 310 160 260c60 0 100 40 102 100z"/>
+        <path d="M268 300C320 290 360 250 372 200c-60 0-100 40-104 100z"/>
+        <path d="M290 230C250 215 225 180 222 140c46 4 74 40 68 90z"/>
+        <path d="M318 170C360 160 390 130 396 90c-44 2-72 34-78 80z"/>
+        <path d="M335 140C330 100 345 60 380 30c18 40 8 84-45 110z"/>
+      </g>
+      <circle cx="120" cy="360" r="90" fill="#d6991c" opacity=".18"/>
+    </svg>
+  </div>
+  <div class="auth-box">
+    <div class="auth-card">
+      <h1 id="authTitle">Entrar</h1>
+      <div class="hint" id="authSub">Acesso exclusivo para funcionários.</div>
+      <div class="tabs" id="authTabs">
+        <button class="on" data-t="login">Entrar</button>
+        <button data-t="register">Cadastrar</button>
+      </div>
+
+      <form id="fLogin" autocomplete="on">
+        <label class="f" for="lEmail">E-mail</label>
+        <input class="in" id="lEmail" type="email" placeholder="voce@raizeserva.com" required>
+        <label class="f" for="lPass">Senha</label>
+        <input class="in" id="lPass" type="password" placeholder="Sua senha" required>
+        <div style="text-align:right;margin-top:10px"><button type="button" class="link" id="goForgot">Esqueci minha senha</button></div>
+        <div id="lMsg"></div>
+        <button class="btn block" style="margin-top:16px">Entrar no sistema</button>
+        <div class="demo"><b>Demonstração:</b> use <b>admin@raizeserva.com</b> e senha <b>123456</b>, ou crie um cadastro na aba ao lado.</div>
+      </form>
+
+      <form id="fRegister" class="hidden">
+        <label class="f" for="rName">Nome completo</label>
+        <input class="in" id="rName" placeholder="Maria Souza" required>
+        <label class="f" for="rEmail">E-mail</label>
+        <input class="in" id="rEmail" type="email" placeholder="voce@raizeserva.com" required>
+        <label class="f" for="rPass">Senha</label>
+        <input class="in" id="rPass" type="password" placeholder="Mínimo de 6 caracteres" required>
+        <label class="f" for="rPass2">Confirmar senha</label>
+        <input class="in" id="rPass2" type="password" placeholder="Repita a senha" required>
+        <div id="rMsg"></div>
+        <button class="btn block" style="margin-top:16px">Criar cadastro</button>
+      </form>
+
+      <form id="fForgot" class="hidden">
+        <label class="f" for="fEmail">E-mail cadastrado</label>
+        <input class="in" id="fEmail" type="email" placeholder="voce@raizeserva.com" required>
+        <div id="fMsg"></div>
+        <button class="btn block" style="margin-top:16px">Enviar link de redefinição</button>
+        <div style="text-align:center;margin-top:14px"><button type="button" class="link" id="backLogin">Voltar para o login</button></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================= APP ================= -->
+<section id="app" class="hidden">
+  <aside>
+    <div class="brand"><span class="mark">🌿</span> Raízes &amp; Ervas</div>
+    <nav id="nav">
+      <button data-v="dash" class="on"><span class="ic">📊</span>Painel</button>
+      <button data-v="pdv"><span class="ic">🛒</span>Vendas</button>
+      <button data-v="caixa"><span class="ic">💵</span>Caixa</button>
+      <button data-v="estoque"><span class="ic">📦</span>Estoque</button>
+      <button data-v="rel"><span class="ic">📑</span>Relatórios</button>
+    </nav>
+    <div class="side-foot">
+      
+      
+    </div>
+  </aside>
+  <main>
+    <div class="mobbar"><div class="brand" style="font-size:17px"><span class="mark" style="width:30px;height:30px;font-size:16px">🌿</span> Raízes &amp; Ervas</div></div>
+    <div id="view"></div>
+  </main>
+</section>
+
+<div id="modal" class="hidden"></div>
+<div id="toast" class="hidden"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
